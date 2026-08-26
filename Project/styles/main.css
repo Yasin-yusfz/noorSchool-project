@@ -1,0 +1,511 @@
+/* ============================ Font faces ============================*/
+
+@font-face {
+  font-family: "Vazir-mtn";
+  src: url(../assest/fonts/Vazirmatn/Vazirmatn-Regular.ttf);
+}
+
+@font-face {
+  font-family: "Vazir-bold";
+  src: url(../assest/fonts/Vazirmatn/Vazirmatn-Bold.ttf);
+}
+
+
+/* ============================ Reset Css ============================*/
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 62.5%;
+  font-family: "Vazir-mtn";
+}
+
+body {
+  min-height: 100vh;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+p {
+  overflow-wrap: break-word;
+}
+
+/*========================= Variables =================================== */
+:root {
+  --blueColor: #103260;
+  --yellowColor: #f0ba3d;
+  --bgColor: #ffffff;
+}
+
+
+
+/*========================= header =================================== */
+.header {}
+
+.container {
+  width: 95%;
+  margin: 0 auto;
+}
+
+
+.backDrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  z-index: 998;
+  display: none;
+}
+
+.backDrop--show {
+  display: block;
+}
+
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--bgColor);
+  position: relative;
+  z-index: 999;
+  box-shadow: 0px 10px 69px 5px #000;
+}
+
+#header-top__container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 3rem;
+  height: 2.3rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  position: relative;
+}
+
+
+.hamburger-line {
+  width: 100%;
+  height: 0.3rem;
+  background-color: var(--blueColor);
+  border-radius: 0.5rem;
+  transition: all 0.3s ease;
+  transform-origin: center;
+}
+
+
+.menu-toggle.open .hamburger-line:nth-child(1) {
+  transform: translateY(0.95rem) rotate(45deg);
+}
+
+.menu-toggle.open .hamburger-line:nth-child(2) {
+  opacity: 0;
+  transform: translateX(-10px);
+}
+
+.menu-toggle.open .hamburger-line:nth-child(3) {
+  transform: translateY(-0.95rem) rotate(-45deg);
+}
+
+.leaders-img__wrapper {
+  width: 11rem;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6rem;
+}
+
+.header-nav__item {
+  color: var(--blueColor);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav__item--active {
+  color: var(--yellowColor);
+}
+
+.header-nav__item:hover {
+  color: var(--yellowColor);
+}
+
+.nav-item__svgWrapper {
+  width: 3rem;
+}
+
+.nav-item__text {
+  font-size: 1.6rem;
+}
+
+.header-logo__wrapper {
+  display: flex;
+  align-items: center;
+}
+
+.logoWrapper-text h1 {
+  color: #103260;
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+.logoWrapper-text p {
+  color: #f0ba3d;
+  font-size: 1.6rem;
+  font-weight: 500;
+}
+
+.logoWrapper-img {
+  width: 8rem;
+}
+
+.hamburger-menu {
+  position: fixed;
+  top: 11.5rem;
+  bottom: 0;
+  right: 1rem;
+  width: 28rem;
+  max-height: calc(100vh - 13rem);
+  overflow-y: auto;
+  direction: rtl;
+
+  /* افکت شیشه‌ای (Glassmorphism) */
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+
+  /* بوردر نوری نیمه‌شفاف مشابه تصویر */
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 2.4rem;
+  padding: 2.4rem 1.6rem;
+
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25),
+    0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+
+  display: flex;
+  flex-direction: column;
+  z-index: 1000;
+
+  /* اسکرول‌بار مخفی */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  /* حالت بسته */
+  transform: translateX(calc(100% + 3rem));
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.3s ease,
+    visibility 0.3s ease;
+}
+
+.hamburger-menu::-webkit-scrollbar {
+  width: 0;
+  display: none;
+}
+
+/* حالت باز */
+.hamburger-menu--active {
+  transform: translateX(0);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* استایل آیتم‌های منو */
+.hamburger-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 1.2rem 1.6rem;
+  margin-bottom: 0.8rem;
+
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 1.5rem;
+  font-weight: 500;
+
+  border-radius: 1.4rem;
+  border-bottom: none !important;
+
+  /* ترنزیشن نرم برای افکت‌ها */
+  transition: background-color 0.25s ease,
+    border 0.25s ease,
+    box-shadow 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+/* استایل آیکون‌ها */
+.hamburger-menu-item svg {
+  width: 2.2rem;
+  height: 2.2rem;
+  flex-shrink: 0;
+  fill: currentColor;
+  transition: transform 0.25s ease;
+}
+
+/* افکت هاور شیشه‌ای برای آیتم‌ها (مانند آیتم فعال در تصویر) */
+.hamburger-menu-item:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1),
+    0 0 10px rgba(255, 255, 255, 0.1) inset;
+  color: var(--yellowColor);
+  transform: translateX(-0.4rem);
+}
+
+.hamburger-menu-item:hover svg {
+  transform: scale(1.08);
+}
+
+
+.header-banner {
+  position: relative;
+  width: 100%;
+  height: 55rem;
+  overflow: hidden;
+}
+
+.header-banner__img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* گرادیانت روی تصویر */
+.header-banner__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  background: linear-gradient(225deg, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0));
+
+
+  pointer-events: none;
+}
+
+/* محتوای روی بنر */
+.header-banner__content {
+  position: absolute;
+  z-index: 2;
+
+  right: 10%;
+  top: 50%;
+  transform: translateY(-50%);
+
+  direction: rtl;
+  text-align: right;
+  color: #fff;
+}
+
+.header-banner__content h1 {
+  margin: 0 0 18px;
+  font-size: 3rem;
+  font-weight: 700;
+  font-family: "Vazir-bold";
+  line-height: 1.5;
+}
+
+.header-banner__content p {
+  margin: 0;
+
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1.8;
+  color: #f6f6f6;
+}
+
+/*========================= Responsive =================================== */
+
+@media (max-width: 1300px) {
+  .header-nav {
+    gap: 4rem;
+  }
+}
+
+@media (max-width: 1200px) {
+  .header-nav {
+    gap: 3rem;
+  }
+
+  .header-nav__item {}
+
+  .nav-item__svgWrapper {
+    width: 3rem;
+  }
+
+  .nav-item__text {
+    font-size: 1.4rem;
+  }
+}
+
+@media (max-width: 1000px) {
+  .header-nav {
+    gap: 2rem;
+  }
+
+
+  .nav-item__svgWrapper {
+    width: 2.5rem;
+  }
+
+  .nav-item__text {
+    font-size: 1.3rem;
+  }
+
+  .leaders-img__wrapper {
+    width: 9rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .header-nav {
+    display: none;
+  }
+
+  .leaders-img__wrapper {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+}
+
+@media (min-width: 900px) {
+  .hamburger-menu {
+    display: none;
+  }
+
+  .backDrop {
+    display: none;
+  }
+}
+
+@media (max-width: 620px) {
+  .logoWrapper-text h1 {
+    font-size: 1.8rem;
+  }
+
+  .logoWrapper-text p {
+    font-size: 1.4rem;
+  }
+
+  .logoWrapper-img {
+    width: 6rem;
+  }
+
+  .hamburger-menu {
+    top: 9.2rem;
+  }
+
+  .header-banner__content h1 {
+    font-size: 2.8rem;
+  }
+
+  .header-banner__content p {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 460px) {
+  .menu-toggle {
+    width: 2.5rem;
+    height: 1.8rem;
+  }
+
+  .menu-toggle.open .hamburger-line:nth-child(1) {
+    transform: translateY(0.75rem) rotate(45deg);
+  }
+
+  .menu-toggle.open .hamburger-line:nth-child(3) {
+    transform: translateY(-0.75rem) rotate(-45deg);
+  }
+
+}
+
+@media (max-width: 420px) {
+  .header-banner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .header-banner__content {
+    text-align: center;
+    top: 20%;
+    right: auto;
+  }
+
+  .header-banner__content h1{
+    font-size: 2.4rem;
+  }
+
+  .header-banner__overlay {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0));
+
+  }
+}
