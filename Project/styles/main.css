@@ -378,6 +378,299 @@ p {
   color: #f6f6f6;
 }
 
+/* =========================================
+   EVENTS SECTION
+========================================= */
+
+.events-section {
+  width: 100%;
+  padding: 60px 4%;
+  direction: rtl;
+  text-align: center;
+  background-color: #ffffff;
+}
+
+
+/* =========================================
+   SECTION HEADING
+========================================= */
+
+.events-section__heading {
+  margin-bottom: 30px;
+}
+
+.section-label {
+  display: block;
+  margin-bottom: 8px;
+
+  color: #F0B83D;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  line-height: 1.8;
+}
+
+.section-title {
+  margin: 0;
+
+  color: #103260;
+
+  font-size: 28px;
+  font-weight: 700;
+
+  line-height: 1.6;
+}
+
+
+/* =========================================
+   SLIDER
+========================================= */
+
+.events-slider {
+  position: relative;
+
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+
+  direction: ltr;
+}
+
+
+/* =========================================
+   VIEWPORT
+========================================= */
+
+.events-slider__viewport {
+  width: 100%;
+
+  overflow: hidden;
+
+  border-radius: 14px;
+}
+
+
+/* =========================================
+   TRACK
+========================================= */
+
+.events-slider__track {
+  display: flex;
+
+  flex-direction: row;
+
+  gap: 10px;
+
+  direction: rtl;
+
+  transition: transform 0.5s ease;
+
+  will-change: transform;
+}
+
+
+/* =========================================
+   SLIDE
+========================================= */
+
+.events-slider__slide {
+  flex: 0 0 calc((100% - 30px) / 4);
+
+  min-width: 0;
+
+  overflow: hidden;
+
+  border-radius: 12px;
+}
+
+
+/* =========================================
+   IMAGE
+========================================= */
+
+.events-slider__slide img {
+  display: block;
+
+  width: 100%;
+  height: 180px;
+
+  object-fit: cover;
+
+  border-radius: 12px;
+
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+
+/* =========================================
+   SLIDER BUTTONS
+========================================= */
+
+.events-slider__button {
+  position: absolute;
+
+  top: 50%;
+  z-index: 10;
+
+  width: 42px;
+  height: 42px;
+
+  padding: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  border-radius: 50%;
+
+  background-color: #ffffff;
+
+  color: #103260;
+
+  font-family: inherit;
+
+  font-size: 2.5rem;
+
+  cursor: pointer;
+
+  transform: translateY(-50%);
+
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
+
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+
+/* دکمه سمت راست */
+.events-slider__button--prev {
+  right: auto;
+  left: 10px;
+}
+
+
+/* دکمه سمت چپ */
+.events-slider__button--next {
+  left: auto;
+  right: 10px;
+}
+
+
+/* Hover */
+
+.events-slider__button:hover {
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.2);
+
+  transform: translateY(-50%) scale(1.05);
+}
+
+
+/* Disabled */
+
+.events-slider__button:disabled {
+  opacity: 0.45;
+
+  cursor: default;
+
+  box-shadow: none;
+}
+
+.events-slider__button:disabled:hover {
+  transform: translateY(-50%);
+}
+
+
+/* =========================================
+   DOTS
+========================================= */
+
+.events-slider__dots {
+  display: flex;
+
+  justify-content: center;
+  align-items: center;
+
+  gap: 7px;
+
+  margin-top: 18px;
+
+  direction: ltr;
+}
+
+
+.events-slider__dot {
+  width: 8px;
+  height: 8px;
+
+  padding: 0;
+
+  border: none;
+  border-radius: 50%;
+
+  background-color: #d4d9df;
+
+  cursor: pointer;
+
+  transition:
+    width 0.2s ease,
+    background-color 0.2s ease;
+}
+
+
+.events-slider__dot--active {
+  width: 10px;
+  height: 10px;
+
+  background-color: #103260;
+}
+
+
+/* =========================================
+   MORE BUTTON
+========================================= */
+
+.events-section__more {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  margin-top: 25px;
+
+  padding: 12px 22px;
+
+  border-radius: 7px;
+
+  background-color: #103260;
+
+  color: #ffffff;
+
+  text-decoration: none;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.events-section__more :nth-child(1){
+  font-size: 2rem;
+}
+
+.events-section__more:hover {
+  transform: translateY(-2px);
+}
+
 /*========================= Responsive =================================== */
 
 @media (max-width: 1300px) {
@@ -433,6 +726,14 @@ p {
   .menu-toggle {
     display: flex;
   }
+
+  .events-section {
+    padding: 50px 3%;
+  }
+
+  .events-slider__slide {
+    flex-basis: calc((100% - 20px) / 3);
+  }
 }
 
 @media (min-width: 900px) {
@@ -442,6 +743,61 @@ p {
 
   .backDrop {
     display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .events-section {
+    padding: 45px 5%;
+  }
+
+
+  .section-title {
+    font-size: 23px;
+  }
+
+
+  .events-slider__track {
+    gap: 0;
+  }
+
+
+  .events-slider__slide {
+    flex: 0 0 100%;
+  }
+
+
+  .events-slider__slide img {
+    height: 180px;
+
+    border-radius: 11px;
+  }
+
+
+  .events-slider__button {
+    width: 38px;
+    height: 38px;
+
+    font-size: 18px;
+  }
+
+
+  .events-slider__button--prev {
+    left: 8px;
+  }
+
+
+  .events-slider__button--next {
+    right: 8px;
+  }
+
+
+  .events-section__more {
+    width: 100%;
+
+    padding: 12px 15px;
+
+    font-size: 13px;
   }
 }
 
@@ -485,6 +841,14 @@ p {
     transform: translateY(-0.75rem) rotate(-45deg);
   }
 
+  .events-section {
+    padding: 40px 4%;
+  }
+
+
+  .events-slider__slide img {
+    height: 170px;
+  }
 }
 
 @media (max-width: 420px) {
@@ -500,7 +864,7 @@ p {
     right: auto;
   }
 
-  .header-banner__content h1{
+  .header-banner__content h1 {
     font-size: 2.4rem;
   }
 
