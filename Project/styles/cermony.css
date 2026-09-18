@@ -1,0 +1,334 @@
+:root {
+    --blueColor: #103260;
+    --yellowColor: #f0ba3d;
+    --bgColor: #ffffff;
+    --text-color: #6a6969;
+    --border-color: #edebeb;
+}
+
+.header-banner__content h1 {
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.events-section__heading {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    align-items: center;
+}
+
+.event-date{
+    color: var(--text-color);
+    font-size: 1.6rem;
+}
+
+/* =========================================
+   SLIDER
+========================================= */
+
+.events-slider {
+    position: relative;
+
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+
+    direction: ltr;
+}
+
+
+/* =========================================
+   VIEWPORT
+========================================= */
+
+.events-slider__viewport {
+    width: 100%;
+
+    overflow: hidden;
+
+    border-radius: 14px;
+}
+
+
+/* =========================================
+   TRACK
+========================================= */
+
+.events-slider__track {
+    display: flex;
+
+    flex-direction: row;
+
+    gap: 10px;
+
+    direction: rtl;
+
+    transition: transform 0.5s ease;
+
+    will-change: transform;
+}
+
+/* کلاسی که توسط JS هنگام محاسبه‌ی مجدد ابعاد (resize) استفاده می‌شود
+   تا جابجایی بدون انیمیشن اضافه انجام شود */
+.events-slider__track--no-transition {
+    transition: none !important;
+}
+
+
+/* =========================================
+   SLIDE
+========================================= */
+
+.events-slider__slide {
+    flex: 0 0 calc((100% - 30px) / 4);
+
+    min-width: 0;
+
+    overflow: hidden;
+
+    border-radius: 12px;
+}
+
+
+/* =========================================
+   IMAGE
+========================================= */
+
+.events-slider__slide img {
+    display: block;
+
+    width: 100%;
+    height: 180px;
+
+    object-fit: cover;
+
+    border-radius: 12px;
+
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+
+/* =========================================
+   RESPONSIVE - تعداد اسلاید قابل نمایش
+   (JS این تعداد را از روی عرض واقعی هر اسلاید محاسبه می‌کند،
+   بنابراین همین breakpoint ها منبع حقیقت طرح‌بندی هستند)
+========================================= */
+
+/* تبلت بزرگ: 3 آیتم در هر نما */
+@media (max-width: 992px) {
+    .events-slider__slide {
+        flex-basis: calc((100% - 20px) / 3);
+    }
+}
+
+/* تبلت/موبایل بزرگ: 2 آیتم در هر نما */
+@media (max-width: 768px) {
+    .events-slider__slide {
+        flex-basis: calc((100% - 10px) / 2);
+    }
+
+    .events-slider__slide img {
+        height: 160px;
+    }
+}
+
+/* موبایل: 1 آیتم در هر نما */
+@media (max-width: 480px) {
+    .events-slider__track {
+        gap: 8px;
+    }
+
+    .events-slider__slide {
+        flex-basis: 100%;
+    }
+
+    .events-slider__slide img {
+        height: 200px;
+    }
+
+    .events-slider__button {
+        width: 34px;
+        height: 34px;
+    }
+
+    .slider-btn-svg {
+        width: 1.5rem;
+        height: 1.5rem;
+    }
+}
+
+
+/* =========================================
+   SLIDER BUTTONS
+========================================= */
+
+.events-slider__button {
+    position: absolute;
+
+    top: 50%;
+    z-index: 10;
+
+    width: 42px;
+    height: 42px;
+
+    padding: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 50%;
+
+    background-color: #ffffff;
+
+    color: #103260;
+
+    font-family: inherit;
+
+    font-size: 2.5rem;
+
+    cursor: pointer;
+
+    transform: translateY(-50%);
+
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
+
+    transition:
+        opacity 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+/* دکمه سمت راست */
+.events-slider__button--prev {
+    right: auto;
+    left: 10px;
+}
+
+
+/* دکمه سمت چپ */
+.events-slider__button--next {
+    left: auto;
+    right: 10px;
+}
+
+.slider-btn-svg {
+    width: 2rem;
+    height: 2rem;
+    color: var(--blueColor);
+}
+
+
+/* Hover */
+
+.events-slider__button:hover {
+    box-shadow: 0 5px 16px rgba(0, 0, 0, 0.2);
+
+    transform: translateY(-50%) scale(1.05);
+}
+
+
+/* Disabled */
+
+.events-slider__button:disabled {
+    opacity: 0.45;
+
+    cursor: default;
+
+    box-shadow: none;
+}
+
+.events-slider__button:disabled:hover {
+    transform: translateY(-50%);
+}
+
+
+/* =========================================
+   DOTS
+========================================= */
+
+.events-slider__dots {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 7px;
+
+    margin-top: 18px;
+
+    direction: ltr;
+}
+
+
+.events-slider__dot {
+    width: 8px;
+    height: 8px;
+
+    padding: 0;
+
+    border: none;
+    border-radius: 50%;
+
+    background-color: #d4d9df;
+
+    cursor: pointer;
+
+    transition:
+        width 0.2s ease,
+        background-color 0.2s ease;
+}
+
+
+.events-slider__dot--active {
+    width: 10px;
+    height: 10px;
+
+    background-color: #103260;
+}
+
+
+/* =========================================
+   MORE BUTTON
+========================================= */
+
+.events-section__more {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    margin-top: 25px;
+
+    padding: 12px 22px;
+
+    border-radius: 7px;
+
+    background-color: #103260;
+
+    color: #ffffff;
+
+    text-decoration: none;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.events-section__more :nth-child(1) {
+    font-size: 2rem;
+}
+
+.events-section__more:hover {
+    transform: translateY(-2px);
+}

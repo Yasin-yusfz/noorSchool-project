@@ -21,14 +21,20 @@
 }
 
 html {
-  font-size: 62.5%;
+  font-size: 50.5%;
   font-family: "Vazir-mtn";
+  scroll-behavior: smooth;
 }
 
 body {
   min-height: 100vh;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+}
+
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
 }
 
 img,
@@ -80,6 +86,7 @@ p {
   --blueColor: #103260;
   --yellowColor: #f0ba3d;
   --bgColor: #ffffff;
+  --text-color: #6a6969;
 }
 
 
@@ -121,6 +128,7 @@ p {
 
 #header-top__container {
   display: flex;
+  flex-direction: row-reverse;
   align-items: center;
   justify-content: space-between;
 }
@@ -179,6 +187,7 @@ p {
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  transition: all 80ms ease-in;
 }
 
 .nav__item--active {
@@ -199,6 +208,7 @@ p {
 
 .header-logo__wrapper {
   display: flex;
+  flex-direction: row-reverse;
   align-items: center;
 }
 
@@ -384,7 +394,8 @@ p {
 
 .events-section {
   width: 100%;
-  padding: 60px 4%;
+  margin-top: 7rem;
+  margin-bottom: 7rem;
   direction: rtl;
   text-align: center;
   background-color: #ffffff;
@@ -561,6 +572,12 @@ p {
   right: 10px;
 }
 
+.slider-btn-svg {
+  width: 2rem;
+  height: 2rem;
+  color: var(--blueColor);
+}
+
 
 /* Hover */
 
@@ -636,6 +653,7 @@ p {
 ========================================= */
 
 .events-section__more {
+  flex-direction: row-reverse;
   display: inline-flex;
 
   align-items: center;
@@ -663,12 +681,180 @@ p {
     transform 0.2s ease;
 }
 
-.events-section__more :nth-child(1){
+.events-section__more :nth-child(1) {
   font-size: 2rem;
 }
 
 .events-section__more:hover {
   transform: translateY(-2px);
+}
+
+/*======================= footer ======================================== */
+
+.footer {
+  background-color: var(--blueColor);
+  color: #ffffff;
+  font-size: 1.6rem;
+  padding: 2rem;
+}
+
+.footer-mainWrapper {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 3rem;
+}
+
+.footer-schoolInfo {}
+
+.footer-schoolInfo p {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 2.8rem;
+  margin-top: 1.5rem;
+}
+
+.footer-schoolTitle {
+  display: flex;
+  align-items: center;
+}
+
+.logoWrapper-img {}
+
+.schoolTitle-text {}
+
+.schoolTitle-text h2 {
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+.schoolTitle-text p {
+  color: var(--yellowColor);
+  margin-top: 0.5rem;
+}
+
+.footer-quickAccessWrapper h2 {
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.footer-quickAccess {
+  display: flex;
+  flex-direction: column;
+  font-size: 1.4rem;
+  gap: 0.7rem;
+}
+
+.footer-quickAccess__item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 80ms ease-in;
+  cursor: pointer;
+}
+
+.footer-quickAccess__item:hover {
+  color: var(--yellowColor);
+}
+
+.quickAccess-svg {
+  width: 2rem;
+  height: 2rem;
+}
+
+.contactUsWrapper h2 {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.footer-contactUs {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  font-size: 1.4rem;
+}
+
+.footer-contactUs a {
+  transition: all 80ms ease-in;
+  cursor: pointer;
+}
+
+.footer-contactUs a:hover {
+  color: var(--yellowColor);
+}
+
+.contactUs-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.contactUs-item p {
+  direction: ltr;
+}
+
+.contactUs-svg {
+  width: 2rem;
+  height: 2rem;
+}
+
+.footer-copyright {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  margin: 0 auto;
+  margin-top: 2rem;
+  font-size: 1.2rem;
+  color: #e5e6e7;
+}
+
+.footer-copyright__svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+
+/* ======================= eachCermony style =============================*/
+
+.eachCermony-title {
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  font-size: 3rem;
+  font-weight: 600;
+  margin-top: 7rem;
+  margin-bottom: 3rem;
+  color: var(--blueColor);
+}
+
+.eachCermony-description {
+  text-align: center;
+  color: var(--text-color);
+  font-size: 1.6rem;
+  margin: 0 auto;
+  margin-bottom: 7rem;
+  line-height: 3rem;
+  width: 60%;
+}
+
+.eachCermony-imgWrapper {
+  overflow: hidden;
+  border-radius: 2rem;
+  width: 65%;
+  margin: 0 auto;
+  margin-bottom: 3rem;
+}
+
+.eachCermony-imgWrapper img {
+  width: 100%;
+  object-fit: cover;
 }
 
 /*========================= Responsive =================================== */
@@ -712,9 +898,30 @@ p {
   .leaders-img__wrapper {
     width: 9rem;
   }
+
+  .footer-mainWrapper {
+    flex-wrap: wrap;
+  }
+
+  .footer-schoolInfo {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    margin-bottom: 4rem;
+  }
+
+  .footer-quickAccess {
+    flex-wrap: wrap;
+    height: 15rem;
+  }
 }
 
 @media (max-width: 900px) {
+  #header-top__container {
+    flex-direction: row;
+  }
+
   .header-nav {
     display: none;
   }
@@ -725,10 +932,6 @@ p {
 
   .menu-toggle {
     display: flex;
-  }
-
-  .events-section {
-    padding: 50px 3%;
   }
 
   .events-slider__slide {
@@ -747,11 +950,6 @@ p {
 }
 
 @media (max-width: 768px) {
-  .events-section {
-    padding: 45px 5%;
-  }
-
-
   .section-title {
     font-size: 23px;
   }
@@ -799,6 +997,43 @@ p {
 
     font-size: 13px;
   }
+
+  .footer {
+    font-size: 1.4rem;
+  }
+
+  .footer-mainWrapper {
+    justify-content: space-between;
+  }
+
+  .footer-schoolInfo {
+    justify-content: space-between;
+  }
+
+  .schoolTitle-text h2 {
+    font-size: 1.8rem;
+  }
+
+  .schoolTitle-text p {
+    margin-top: 0;
+  }
+
+  .footer-quickAccess {
+    height: 14rem;
+    gap: 1rem;
+  }
+
+  .eachCermony-title {
+    font-size: 2.5rem;
+    margin-top: 5rem;
+    margin-bottom: 2rem;
+  }
+  .eachCermony-description{
+    width: 80%;
+  }
+  .eachCermony-imgWrapper{
+    width: 95%;
+  }
 }
 
 @media (max-width: 620px) {
@@ -825,6 +1060,76 @@ p {
   .header-banner__content p {
     font-size: 1.5rem;
   }
+
+  .footer-mainWrapper {
+    flex-direction: column;
+  }
+
+  .footer-schoolInfo {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer-quickAccessWrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .footer-quickAccess {
+    height: 22rem;
+    align-items: center;
+  }
+
+  .quickAccess-svg {
+    display: none;
+  }
+
+  .contactUsWrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 3rem;
+  }
+
+  .footer-contactUs {
+    align-items: center;
+  }
+
+  .schoolTitle-text h2 {
+    font-size: 2.2rem;
+  }
+
+  .footer-quickAccessWrapper h2 {
+    font-size: 2rem;
+    font-weight: 600;
+  }
+
+  .contactUsWrapper h2 {
+    font-size: 2rem;
+    font-weight: 600;
+  }
+}
+
+@media (max-width: 590px) {
+  .footer-mainWrapper {
+    flex-direction: column;
+    gap: 3rem;
+  }
+
+  .footer-schoolInfo {
+    display: none;
+  }
+
+
+
+  .contactUsWrapper {
+    margin-top: 0;
+  }
+
+  .footer-copyright {
+    font-size: 1.1rem;
+  }
 }
 
 @media (max-width: 460px) {
@@ -842,12 +1147,22 @@ p {
   }
 
   .events-section {
-    padding: 40px 4%;
+    margin-top: 5rem;
+    margin-bottom: 5rem;
   }
-
 
   .events-slider__slide img {
     height: 170px;
+  }
+
+  .eachCermony-title {
+    font-size: 2.2rem;
+    margin-top: 4rem;
+    margin-bottom: 3rem;
+  }
+
+  .eachCermony-imgWrapper {
+    margin-bottom: 2rem;
   }
 }
 
@@ -871,5 +1186,9 @@ p {
   .header-banner__overlay {
     background: linear-gradient(180deg, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0));
 
+  }
+
+  .footer-quickAccess {
+    height: 21rem;
   }
 }

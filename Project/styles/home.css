@@ -2,12 +2,196 @@
     --blueColor: #103260;
     --yellowColor: #f0ba3d;
     --bgColor: #ffffff;
+    --text-color: #6a6969;
+    --border-color: #edebeb;
 }
+
+/* =================== Announcements ===============*/
+.announcements-section {
+    margin-top: 6rem;
+}
+
+.announcements-header {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 3rem;
+
+}
+
+.announcements-header p {
+    font-size: 1.4rem;
+    color: var(--text-color);
+}
+
+.announcements-header__title {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+}
+
+.announcements-header__title h2 {
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: var(--blueColor);
+}
+
+.announcements-header__svg {
+    width: 3rem;
+    height: 3rem;
+    color: var(--yellowColor);
+}
+
+/* =========================================
+   ANNOUNCEMENTS SLIDER
+========================================= */
+
+.announcements-slider {
+    position: relative;
+    width: 70%;
+    margin: 0 auto;
+    direction: ltr;
+}
+
+.announcements-slider__viewport {
+    width: 100%;
+    height: fit-content;
+    overflow: hidden;
+    border-radius: 14px;
+}
+
+.announcements-slider__track {
+    display: flex;
+    flex-direction: row;
+    height: 100%;
+    direction: rtl;
+    transition: transform 0.4s ease-in-out;
+    will-change: transform;
+}
+
+.announcements-slider__slide {
+    flex: 0 0 100%;
+    max-width: 100%;
+    min-width: 0;
+    height: 100%;
+    box-sizing: border-box;
+}
+
+/* استایل تصویر در صورت استفاده از عکس در اسلاید */
+.announcements-slider__slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* دکمه‌های کنترلی خارج از کادر */
+.announcements-slider__button {
+    position: absolute;
+    top: 50%;
+    z-index: 10;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 50%;
+    background-color: #ffffff;
+    color: #103260;
+    font-size: 1.8rem;
+    cursor: pointer;
+    transform: translateY(-50%);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.announcements-slider__button:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.announcements-slider__button--prev {
+    right: -55px;
+}
+
+.announcements-slider__button--next {
+    left: -55px;
+}
+
+/* Dot ها */
+.announcements-slider__dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.announcements-slider__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: none;
+    background-color: #ccc;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.announcements-slider__dot--active {
+    background-color: #103260;
+    transform: scale(1.2);
+}
+
+
+.announcementBox {
+    text-align: left;
+    padding: 2rem 1.5rem;
+    border: 2px solid var(--border-color);
+    border-radius: 2rem;
+    min-width: 31rem;
+    height: 100% !important;
+}
+
+.announcement-date {
+    color: var(--text-color);
+    font-size: 1.2rem;
+}
+
+
+.announcementBox-mainWrapper {
+    display: flex;
+    align-items: center;
+    text-align: right;
+    gap: 2rem;
+}
+
+
+
+.announcementBox-content {}
+
+.announcementBox-content h3 {
+    color: var(--blueColor);
+    font-size: 1.7rem;
+    font-weight: 600;
+    margin-top: 1rem;
+}
+
+.announcementBox-content p {
+    color: var(--text-color);
+    font-size: 1.4rem;
+    margin-top: 1rem;
+    line-height: 2.6rem;
+}
+
+
+
 
 /*====================== Facilities =====================*/
 .facilities-section {
     text-align: center;
-    margin-bottom: 5rem;
+    margin-top: 7rem;
+    margin-bottom: 7rem;
 }
 
 .facilities-section h3 {
@@ -28,7 +212,7 @@
     align-items: center;
     gap: 2rem;
     justify-content: space-between;
-    margin-top: 2rem;
+    margin-top: 3rem;
 }
 
 .facilities-box {
@@ -37,17 +221,22 @@
     display: flex;
     align-items: center;
     flex-direction: column;
-    box-shadow: 0px 0px 12px 0px rgb(0, 0, 0, 0.2);
+    box-shadow: 0px 0px 12px 0px rgb(0, 0, 0, 0.1);
     padding: 2.5rem 3rem;
     border-radius: 2rem;
-    height: 26rem;
+    height: 33rem;
 }
 
 .facilities-box__svgWrapper {
-    width: 9rem;
+    width: 7rem;
     height: 7rem;
-    border: 1px solid rgb(31, 30, 30);
-    border-radius: 2rem;
+    padding: 1rem;
+    background-color: #fcf7f2;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
 }
 
 .facilities-box__title {
@@ -61,7 +250,7 @@
     color: var(--blueColor);
     font-size: 1.4rem;
     margin-top: 2.2rem;
-
+    text-align: justify;
 }
 
 .schoolIntreduce {
@@ -141,7 +330,7 @@
 
 @media (max-width: 1400px) {
     .facilities-box {
-        padding: 2.5rem 1rem;
+        padding: 2.5rem 1.5rem;
     }
 }
 
@@ -174,13 +363,12 @@
 }
 
 @media (max-width: 800px) {
-    .facilities-boxes {
-        justify-content: space-between;
-    }
+    .facilities-boxes {}
 
     .facilities-box {
-        padding: 2.5rem 1rem;
-        flex-basis: 31%;
+        padding: 2.5rem 1.5rem;
+        flex-basis: 39%;
+        min-width: 21rem;
     }
 }
 
@@ -190,10 +378,9 @@
     }
 
     .facilities-box {
-        padding: 2.5rem 1rem;
-        flex-basis: 31%;
-        height: 22rem;
-        min-width: 0;
+        padding: 2.5rem 1.5rem;
+        flex-basis: 43%;
+        height: 30rem;
         max-width: none;
     }
 
@@ -202,13 +389,12 @@
     }
 
     .facilities-box__description {
-        font-size: 1.3rem;
+        font-size: 1.4rem;
         margin-top: 1.2rem;
     }
 
     .aboutCard {
-        background-color: #fff;
-        box-shadow: 0px 0px 12px 0px rgb(0, 0, 0, 0.2);
+        box-shadow: 0px 0px 12px 0px rgb(0, 0, 0, 0.1);
         padding: 4rem;
     }
 
@@ -226,14 +412,51 @@
 }
 
 @media (max-width: 500px) {
+    .announcements-section {
+        margin-top: 5rem;
+    }
+
+    .announcements-header {
+        margin-bottom: 2rem;
+    }
+
+    .announcementBox{
+        min-width: 22rem;
+    }
+
+    .announcements-slider__button{
+        width: 3.5rem;
+        height: 3.5rem;
+    }
+    .slider-btn-svg{
+        width: 1.8rem;
+        height: 1.8rem;
+    }
+    .announcements-slider__button--next{
+        left: -44px;
+    }
+
+    .announcements-slider__button--prev{
+        right: -44px;
+    }
+
+    .facilities-section {
+        margin-top: 5rem;
+        margin-bottom: 5rem;
+    }
+
     .facilities-boxes {
-        justify-content: center;
+        flex-direction: column;
+        align-items: center;
+        margin-top: 2rem;
     }
 
     .facilities-box {
-        padding: 2.5rem 2rem;
+        padding: 2.5rem 6rem;
         flex-basis: 45%;
         min-width: 18rem;
+        max-width: 30rem;
+        height: 32rem;
     }
 
     .facilities-box__title {
@@ -260,27 +483,22 @@
 }
 
 @media (max-width: 430px) {
-    .facilities-boxes {
-        justify-content: space-between;
-    }
+    .facilities-boxes {}
 
     .facilities-box {
-        padding: 1.5rem 1rem;
         flex-basis: 48%;
         min-width: 0;
     }
 
-    .facilities-box__title {
-        font-size: 1.4rem;
-    }
+    .facilities-box__title {}
 
-    .facilities-box__description {
-        font-size: 1.3rem;
-    }
-    .facilities-section h3{
+    .facilities-box__description {}
+
+    .facilities-section h3 {
         font-size: 1.5rem;
     }
-    .facilities-section h2{
+
+    .facilities-section h2 {
         font-size: 2.2rem;
     }
 }
