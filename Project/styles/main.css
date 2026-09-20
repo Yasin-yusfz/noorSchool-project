@@ -412,24 +412,17 @@ p {
 
 .section-label {
   display: block;
-  margin-bottom: 8px;
-
-  color: #F0B83D;
-
-  font-size: 14px;
-  font-weight: 500;
-
+  color: var(--yellowColor);
+  font-size: 1.6rem;
+  font-weight: 600;
   line-height: 1.8;
 }
 
 .section-title {
   margin: 0;
-
-  color: #103260;
-
-  font-size: 28px;
-  font-weight: 700;
-
+  color: var(--blueColor);
+  font-size: 2.5rem;
+  font-weight: 600;
   line-height: 1.6;
 }
 
@@ -659,21 +652,21 @@ p {
   align-items: center;
   justify-content: center;
 
-  gap: 10px;
+  gap: 1rem;
 
-  margin-top: 25px;
+  margin-top: 2.5rem;
 
-  padding: 12px 22px;
+  padding: 1.2rem 2.2rem;
 
-  border-radius: 7px;
+  border-radius: 0.7rem;
 
-  background-color: #103260;
+  background-color: var(--blueColor);
 
   color: #ffffff;
 
   text-decoration: none;
 
-  font-size: 14px;
+  font-size: 1.4rem;
   font-weight: 500;
 
   transition:
@@ -827,10 +820,10 @@ p {
   align-items: center;
   justify-content: center;
   gap: 1rem;
-  font-size: 3rem;
+  font-size: 2.5rem;
   font-weight: 600;
-  margin-top: 7rem;
-  margin-bottom: 3rem;
+  margin-top: 5rem;
+  margin-bottom: 2rem;
   color: var(--blueColor);
 }
 
@@ -839,7 +832,7 @@ p {
   color: var(--text-color);
   font-size: 1.6rem;
   margin: 0 auto;
-  margin-bottom: 7rem;
+  margin-bottom: 5rem;
   line-height: 3rem;
   width: 60%;
 }
@@ -1028,10 +1021,12 @@ p {
     margin-top: 5rem;
     margin-bottom: 2rem;
   }
-  .eachCermony-description{
+
+  .eachCermony-description {
     width: 80%;
   }
-  .eachCermony-imgWrapper{
+
+  .eachCermony-imgWrapper {
     width: 95%;
   }
 }
@@ -1167,6 +1162,10 @@ p {
 }
 
 @media (max-width: 420px) {
+  html {
+    font-size: 56%;
+  }
+
   .header-banner {
     display: flex;
     align-items: center;
