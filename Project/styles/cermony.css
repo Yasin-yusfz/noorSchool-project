@@ -18,7 +18,7 @@
     align-items: center;
 }
 
-.event-date{
+.event-date {
     color: var(--text-color);
     font-size: 1.6rem;
 }
@@ -317,7 +317,7 @@
 
     text-decoration: none;
 
-    font-size :1.4rem;
+    font-size: 1.4rem;
     font-weight: 500;
 
     transition:
@@ -331,4 +331,218 @@
 
 .events-section__more:hover {
     transform: translateY(-2px);
+}
+
+
+/* =========================================
+   EVENTS PAGINATION  (افزوده‌شده)
+   همه‌ی سلکتورها با پیشوند events-pagination
+========================================= */
+
+/* فقط آیتم‌هایی را مخفی می‌کند که اسکریپت صفحه‌بندی علامت می‌زند */
+.events-section.events-pagination__item--hidden {
+    display: none;
+}
+
+.events-pagination {
+    --events-pagination-blue: var(--blueColor, #103260);
+    --events-pagination-yellow: var(--yellowColor, #f0ba3d);
+    --events-pagination-light: #e8f0fc;
+    --events-pagination-light-hover: #d6e4f8;
+    --events-pagination-size: 46px;
+    --events-pagination-gap: 10px;
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--events-pagination-gap);
+
+    max-width: 100%;
+    margin: 48px auto 16px;
+    padding: 0;
+    direction: rtl;
+    box-sizing: border-box;
+}
+
+.events-pagination[hidden] {
+    display: none;
+}
+
+.events-pagination *,
+.events-pagination *::before,
+.events-pagination *::after {
+    box-sizing: border-box;
+}
+
+.events-pagination__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--events-pagination-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* ---------- شماره صفحات ---------- */
+.events-pagination__page {
+    position: relative;
+    min-width: var(--events-pagination-size);
+    height: var(--events-pagination-size);
+    padding: 0 8px;
+    border: none;
+    border-radius: 12px;
+    background-color: var(--events-pagination-light);
+    color: var(--events-pagination-blue);
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.events-pagination__page:hover {
+    background-color: var(--events-pagination-light-hover);
+}
+
+.events-pagination__page[aria-current="page"] {
+    background-color: var(--events-pagination-blue);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(16, 50, 96, 0.25);
+    cursor: default;
+}
+
+/* نوار کوچک زرد زیر صفحه فعال */
+.events-pagination__page[aria-current="page"]::after {
+    content: "";
+    position: absolute;
+    bottom: 6px;
+    left: 50%;
+    width: 16px;
+    height: 3px;
+    border-radius: 2px;
+    background-color: var(--events-pagination-yellow);
+    transform: translateX(-50%);
+}
+
+.events-pagination__ellipsis {
+    min-width: 28px;
+    color: #8a93a1;
+    font-size: 18px;
+    text-align: center;
+    user-select: none;
+}
+
+/* ---------- قبلی / بعدی ---------- */
+.events-pagination__nav {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: var(--events-pagination-size);
+    padding: 0 18px;
+    border: 1.5px solid #dfe4ec;
+    border-radius: 12px;
+    background-color: #ffffff;
+    color: var(--events-pagination-blue);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.events-pagination__nav:hover:not(:disabled) {
+    border-color: var(--events-pagination-blue);
+    box-shadow: 0 3px 10px rgba(16, 50, 96, 0.12);
+}
+
+.events-pagination__nav:disabled {
+    border-color: #e6e9ee;
+    color: #b5bcc7;
+    cursor: not-allowed;
+}
+
+.events-pagination__icon {
+    flex: 0 0 auto;
+    width: 20px;
+    height: 20px;
+}
+
+.events-pagination__page:focus-visible,
+.events-pagination__nav:focus-visible {
+    outline: 2px solid var(--events-pagination-blue);
+    outline-offset: 2px;
+}
+
+/* ---------- تبلت ---------- */
+@media (max-width: 768px) {
+    .events-pagination {
+        --events-pagination-size: 42px;
+        --events-pagination-gap: 8px;
+        margin-top: 40px;
+    }
+
+    .events-pagination__nav {
+        padding: 0 14px;
+        font-size: 15px;
+    }
+
+    .events-pagination__page,
+    .events-pagination__ellipsis {
+        font-size: 17px;
+    }
+}
+
+@media (max-width: 570px) {
+    .events-pagination__nav-text {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+    }
+}
+
+/* ---------- موبایل: دکمه‌های قبلی/بعدی فقط آیکون ---------- */
+@media (max-width: 480px) {
+    .events-pagination {
+        --events-pagination-size: 38px;
+        --events-pagination-gap: 6px;
+        margin-top: 32px;
+    }
+
+    .events-pagination__nav {
+        width: var(--events-pagination-size);
+        padding: 0;
+    }
+
+    .events-pagination__page {
+        min-width: var(--events-pagination-size);
+        padding: 0 4px;
+        font-size: 16px;
+    }
+
+    .events-pagination__ellipsis {
+        min-width: 20px;
+    }
+}
+
+@media (max-width: 360px) {
+    .events-pagination {
+        --events-pagination-size: 34px;
+        --events-pagination-gap: 4px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .events-pagination__page,
+    .events-pagination__nav {
+        transition: none;
+    }
 }
